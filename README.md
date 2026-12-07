@@ -85,6 +85,30 @@ litelord/
 
 ---
 
+## Publishing to GitHub
+
+```bash
+# 1. Create the repo on GitHub (empty, no auto-init)
+#    Then push everything — all branches and tags in one go:
+
+git remote add origin https://github.com/<you>/litelord.git
+
+# Push main + all milestone branches
+git push -u origin main
+git push origin milestone/1-sandbox milestone/2-ast-engine \
+                   milestone/3-cyclic-graph milestone/4-webhook-evals
+
+# Push all version tags
+git push origin --tags
+```
+
+The public repo will then show:
+- `main` with the full merge history (each milestone visible as a branch-off)
+- Four named branches, each with their own atomic commits
+- Tags `v0.1.0` → `v0.4.0` aligned to each milestone
+
+---
+
 ## Quickstart
 
 ```bash
