@@ -1,0 +1,90 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "litelord"
+version = "0.1.0"
+description = "Autonomous PR Reviewer & Test Generator"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+dependencies = [
+    # Orchestration
+    "langgraph>=0.2.0",
+    "langchain-core>=0.3.0",
+    "langchain-openai>=0.2.0",
+    "langchain-anthropic>=0.2.0",
+
+    # API & Queue
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "celery[redis]>=5.4.0",
+    "redis>=5.1.0",
+
+    # Code parsing
+    "tree-sitter>=0.23.0",
+    "tree-sitter-python>=0.23.0",
+
+    # Python-native sandbox (no Docker daemon required)
+    # RestrictedPython provides an additional AST-level import/exec guard
+    # on top of the subprocess + network-blocking isolation layer.
+    "RestrictedPython>=7.1",
+    # psutil is used for optional memory monitoring of the sandbox subprocess
+    "psutil>=6.0.0",
+
+    # GitHub
+    "PyGithub>=2.4.0",
+    "gitpython>=3.1.43",
+
+    # Observability
+    "langfuse>=2.0.0",
+
+    # Data validation
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.5.0",
+
+    # Utilities
+    "httpx>=0.27.0",
+    "structlog>=24.0.0",
+    "tenacity>=9.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=5.0.0",
+    "pytest-mock>=3.14.0",
+    "mypy>=1.11.0",
+    "ruff>=0.6.0",
+    "types-redis>=4.6.0",
+    "types-docker>=7.0.0",
+    "ipython>=8.0.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["litelord"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "--cov=litelord --cov-report=term-missing"
+
+[tool.coverage.run]
+source = ["litelord"]
+omit = ["tests/*"]
